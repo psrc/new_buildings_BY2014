@@ -5,11 +5,11 @@ library(data.table)
 
 load.from.mysql <- FALSE
 
-process.parcels <- FALSE
-process.buildings <- TRUE
-process.households <- TRUE
-process.jobs <- TRUE
-process.persons <- TRUE
+process.parcels <- TRUE
+process.buildings <- FALSE
+process.households <- FALSE
+process.jobs <- FALSE
+process.persons <- FALSE
 process.agents.with.race <- FALSE # not needed anymore
 process.capacity <- TRUE
 process.schools <- FALSE

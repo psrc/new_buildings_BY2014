@@ -39,7 +39,7 @@ base.ind.dir <- list(#LAws01 = file.path(rund, "awsmodel01"),
 #base.ind.dir <- list(urbansim2 = "~/n$/vision2050/urbansim2/runs")
 
 wrkdir <- '/home/shiny/apps/' # shiny path
-#wrkdir <- '/Users/hana/psrc/R/shinyserver/'
+# wrkdir <- '/Users/hana/psrc/R/shinyserver/'
 # wrkdir <- 'C:/Users/CLam/Desktop/'
 
 # scan for all directories in servers
@@ -51,7 +51,7 @@ for (b in 1:length(base.ind.dir)) {
   allruns[[length(allruns)+1]] <- dirlist
 }
 names(allruns) <- names(base.ind.dir) %>% toupper
-selected.run <- allruns[["NAWS06"]]["run_28.base_year_data"] # 
+selected.run <- allruns[["NAWS06"]]["run_32.base_year_data"] # 
 #selected.run <- allruns[[1]][1] # first run
 
 bld.years <- c(2023)
@@ -134,13 +134,13 @@ setkey(constr, plan_type_id)
 # count the number of constraints and get their minimum and maximum
 resconstr <- constr[constraint_type == "units_per_acre", 
                     .(N_res_con=.N, max_dua = max(maximum), min_dua=min(minimum),
-                      allow_mfr=any(generic_land_use_type_id == 2)),
+                      allow_mfr=any(generic_land_use_type_id == 2 & maximum > 0)),
                     by= plan_type_id]
 
 nonresconstr <- constr[constraint_type == "far", 
                        .(N_nonres_con=.N, max_far = max(maximum), min_far=min(minimum),
-                         allow_off=any(generic_land_use_type_id == 3),
-                         allow_com=any(generic_land_use_type_id == 4)),
+                         allow_off=any(generic_land_use_type_id == 3 & maximum > 0),
+                         allow_com=any(generic_land_use_type_id == 4 & maximum > 0)),
                        by= plan_type_id]
 
 # Outer join of the two tables by plan_type_id
